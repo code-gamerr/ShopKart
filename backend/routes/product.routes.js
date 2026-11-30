@@ -5,10 +5,12 @@ const {
   getProducts,
   getProductById,
 } = require("../controllers/product.controller");
+const { authMiddleware } = require("../middlewares/auth.middleware");
+const { adminMiddleware } = require("../middlewares/admin.middleware");
 
 const router = express.Router();
 
-router.post("/", createProduct);
+router.post("/", authMiddleware, adminMiddleware, createProduct);
 
 router.get("/", getProducts);
 
