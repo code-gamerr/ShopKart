@@ -38,3 +38,6 @@ paths = [
   '''DEPLOY.md''',  # Deployment guide with examples
   '''VERIFICATION.md''',  # Verification report
 ]
+commits = [
+  '''8411c6b1aa17f9d2eb6fa04c47dffb3f77dab05c''',  # Historical commit before secret removal - secrets fixed in 8514b13
+]
