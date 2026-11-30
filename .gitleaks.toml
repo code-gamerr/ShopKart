@@ -17,17 +17,23 @@ tags = ["secret", "jwt"]
 
 [allowlist]
 description = "Global allowlist"
+# Allow example/placeholder values and test secrets only
 regexes = [
-  '''mongodb:\/\/localhost''',
-  '''mongodb:\/\/127\.0\.0\.1''',
-  '''replace_with_a_long_random_secret''',
-  '''test-secret''',
-  '''test-jwt-secret''',
-  '''example\.com''',
+  '''mongodb:\/\/localhost''',  # Local MongoDB connections
+  '''mongodb:\/\/127\.0\.0\.1''',  # Local MongoDB connections
+  '''mongodb:\/\/\$\{MONGO_USERNAME[^\}]*\}''',  # Environment variable references in docker-compose
+  '''replace_with_a_long_random_secret''',  # Placeholder in .env.example
+  '''test-secret-for-ci''',  # CI test secret
+  '''test-jwt-secret''',  # Test JWT secret
+  '''your_secure_password_here''',  # Placeholder in .env.example
+  '''your_very_long_random_secret''',  # Placeholder in .env.example
+  '''<username>:<password>''',  # Placeholders in docs
+  '''example\.com''',  # Example domain
 ]
 paths = [
-  '''.env.example''',
-  '''__tests__/''',
-  '''README.md''',
-  '''DEPLOY.md''',
+  '''.env.example''',  # Example env file with placeholders
+  '''__tests__/''',  # Test files with test secrets
+  '''README.md''',  # Documentation
+  '''DEPLOY.md''',  # Deployment guide with examples
+  '''VERIFICATION.md''',  # Verification report
 ]

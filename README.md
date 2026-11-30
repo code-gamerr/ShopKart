@@ -137,12 +137,18 @@ Visit: [http://localhost:5173](http://localhost:5173)
 
 ```bash
 # From project root
+# 1. Create .env file from example
+cp .env.example .env
+
+# 2. Edit .env and set secure values:
+# - MONGO_PASSWORD (create a strong password)
+# - JWT_SECRET (long random string, min 32 chars)
+
+# 3. Start all services
 docker-compose up --build
 ```
 
 Visit: [http://localhost:3000](http://localhost:3000)
-
-**Note**: Change the JWT_SECRET in docker-compose.yml before deploying to production!
 
 ## 🧪 Testing
 
