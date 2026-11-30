@@ -1,12 +1,11 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
-import path from "path";
 
 export default defineConfig({
   plugins: [react()],
   test: {
-    environment: "jsdom",
+    environment: "happy-dom",
     globals: true,
-    setupFiles: path.resolve(__dirname, "./src/__tests__/setup.js"),
+    setupFiles: "./src/__tests__/setup.js",
   },
 });
