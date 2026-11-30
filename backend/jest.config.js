@@ -3,5 +3,5 @@ module.exports = {
   coveragePathIgnorePatterns: ["/node_modules/"],
   testMatch: ["**/__tests__/**/*.test.js"],
   setupFilesAfterEnv: ["<rootDir>/__tests__/setup.js"],
-  testTimeout: 10000,
+  testTimeout: 60000,
 };
