@@ -1,0 +1,33 @@
+title = "ShopKart Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "mongodb-uri"
+description = "MongoDB Connection String"
+regex = '''mongodb(\+srv)?:\/\/[^\s]+'''
+tags = ["secret", "mongodb"]
+
+[[rules]]
+id = "jwt-secret"
+description = "JWT Secret"
+regex = '''(?i)(jwt[_-]?secret|secret[_-]?key)\s*[:=]\s*['"]?([a-zA-Z0-9_\-]{16,})['"]?'''
+tags = ["secret", "jwt"]
+
+[allowlist]
+description = "Global allowlist"
+regexes = [
+  '''mongodb:\/\/localhost''',
+  '''mongodb:\/\/127\.0\.0\.1''',
+  '''replace_with_a_long_random_secret''',
+  '''test-secret''',
+  '''test-jwt-secret''',
+  '''example\.com''',
+]
+paths = [
+  '''.env.example''',
+  '''__tests__/''',
+  '''README.md''',
+  '''DEPLOY.md''',
+]
